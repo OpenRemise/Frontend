@@ -151,7 +151,6 @@ abstract class DecoderDescription with _$DecoderDescription {
 abstract class DecoderImage with _$DecoderImage {
   const factory DecoderImage({
     @JsonKey(name: 'name') required String name,
-    @JsonKey(name: 'source') String? source,
     @JsonKey(name: 'lastModified') DateTime? lastModified,
     @JsonKey(name: 'copyright') String? copyright,
   }) = _DecoderImage;
