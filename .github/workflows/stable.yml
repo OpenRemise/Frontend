@@ -11,9 +11,9 @@ jobs:
 
   compare_3_27_4_to_stable_size:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install prerequisites
@@ -27,7 +27,7 @@ jobs:
           cmake --preset "Release"
           cmake --build build --target Frontend
           mv build/web build/stable
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           path: ./build
       - name: Unpack artifact

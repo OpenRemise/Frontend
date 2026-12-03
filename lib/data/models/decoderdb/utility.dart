@@ -35,18 +35,10 @@ List<DecoderImage> filterDuplicateImages(List<DecoderImage> images) {
   }
 
   for (final image in images) {
-    final source = image.source;
-
-    // No source -> can't determine duplicates.
-    if (source == null) {
-      result[image.name] = image;
-      continue;
-    }
-
-    final imageKey = key(source);
+    final imageKey = key(image.name);
     final existing = result[imageKey];
 
-    if (existing == null || priority(source) > priority(existing.source)) {
+    if (existing == null || priority(image.name) > priority(existing.name)) {
       result[imageKey] = image;
     }
   }
